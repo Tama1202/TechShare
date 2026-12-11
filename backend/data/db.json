@@ -1,0 +1,18 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "React Hooksの完全理解",
+      "content": "## React Hooksとは\n\n- 関数コンポーネントで状態を扱う仕組み\n\nuseEffectの使い方を解説します。検索確認用の英字：react",
+      "author": "Tech Taro",
+      "createdAt": "2026-05-14"
+    },
+    {
+      "id": 2,
+      "title": "Tailwind CSSで爆速コーディング",
+      "content": "Tailwind CSSを使った画面作成の基本を紹介します。",
+      "author": "Front Engineer",
+      "createdAt": "2026-05-15"
+    }
+  ]
+}
