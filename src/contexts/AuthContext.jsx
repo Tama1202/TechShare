@@ -1,44 +1,17 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext } from "react";
 
-const AuthContext = createContext(null);
-
-/**
- * アプリ全体でログイン状態を共有する
- */
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-
-  function login() {
-    setUser({ name: "Tech Taro" });
-  }
-
-  function logout() {
-    setUser(null);
-  }
-
-  const value = {
-    user,
-    isLoggedIn: Boolean(user),
-    login,
-    logout,
-  };
-
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
-}
+// ログイン状態を共有するためのContext
+export const AuthContext = createContext(null);
 
 /**
- * 画面や部品からログイン状態を取得する
+ * 各画面からログイン状態を取得する
  */
 export function useAuth() {
   const context = useContext(AuthContext);
 
   if (context === null) {
     throw new Error(
-      "useAuthはAuthProviderの内側で使用してください。"
+      "useAuthはAuthProviderの内部で使用してください。"
     );
   }
 

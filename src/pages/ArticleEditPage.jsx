@@ -12,6 +12,8 @@ export default function ArticleEditPage() {
   const [article, setArticle] = useState(null);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [updateSummary, setUpdateSummary] = useState("");
+
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -31,11 +33,13 @@ export default function ArticleEditPage() {
           setArticle(result);
           setTitle(result.title || "");
           setContent(result.content || "");
+          setUpdateSummary("");
         }
       } catch {
         if (isMounted) {
+          setArticle(null);
           setErrorMessage(
-            "記事を読み込めませんでした。記事一覧へ戻ってください。"
+            "記事を読み込めませんでした。記事一覧へ戻ってください。",
           );
         }
       } finally {
@@ -52,8 +56,35 @@ export default function ArticleEditPage() {
     };
   }, [id]);
 
+  // 日本時間で日時を表示
+  function formatDateTime(value) {
+    if (!value) return "未更新";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "未更新";
+
+    return new Intl.DateTimeFormat("ja-JP", {
+      timeZone: "Asia/Tokyo",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(date);
+  }
+
+  // 記事更新処理
   async function handleSubmit(event) {
     event.preventDefault();
+
+    if (isSaving) return;
+
+    if (!isLoggedIn || user?.name !== article?.author) {
+      setErrorMessage("この記事を編集する権限がありません。");
+      return;
+    }
 
     const nextErrors = {};
 
@@ -78,12 +109,14 @@ export default function ArticleEditPage() {
       await articleApi.update(id, {
         title: title.trim(),
         content: content.trim(),
+        updatedBy: user.name,
+        updateSummary: updateSummary.trim(),
       });
 
       navigate(`/articles/${id}`);
     } catch {
       setErrorMessage(
-        "記事を更新できませんでした。時間をおいて再度お試しください。"
+        "記事を更新できませんでした。時間をおいて再度お試しください。",
       );
     } finally {
       setIsSaving(false);
@@ -106,19 +139,21 @@ export default function ArticleEditPage() {
         <p className="error-message" role="alert">
           {errorMessage || "記事が見つかりません。"}
         </p>
+
         <Link to="/">記事一覧へ戻る</Link>
       </section>
     );
   }
 
-  const canEditArticle =
-    isLoggedIn && user?.name === article.author;
+  const canEditArticle = isLoggedIn && user?.name === article.author;
 
   if (!canEditArticle) {
     return (
       <section className="page">
         <h1>この記事を編集できません</h1>
+
         <p>投稿者本人としてログインしているか確認してください。</p>
+
         <Link to={`/articles/${article.id}`}>記事詳細へ戻る</Link>
       </section>
     );
@@ -142,8 +177,23 @@ export default function ArticleEditPage() {
       )}
 
       <form className="article-form" onSubmit={handleSubmit}>
+        {/* 記事の基本情報 */}
+        <div className="edit-article-info">
+          <p>作成者：{article.author}</p>
+          <p>作成日：{article.createdAt}</p>
+
+          <p>
+            最終更新日時：
+            {formatDateTime(article.updatedAt)}
+          </p>
+
+          <p>今回の更新者：{user.name}</p>
+        </div>
+
+        {/* タイトル */}
         <div className="form-field">
           <label htmlFor="article-title">タイトル</label>
+
           <input
             id="article-title"
             type="text"
@@ -162,8 +212,10 @@ export default function ArticleEditPage() {
           )}
         </div>
 
+        {/* 本文 */}
         <div className="form-field">
           <label htmlFor="article-content">本文（Markdown対応）</label>
+
           <textarea
             id="article-content"
             rows="12"
@@ -182,8 +234,45 @@ export default function ArticleEditPage() {
           )}
         </div>
 
+        {/* 更新内容入力欄 */}
+        <div className="form-field">
+          <label htmlFor="update-summary">更新内容（任意）</label>
+
+          <textarea
+            id="update-summary"
+            rows="3"
+            maxLength={200}
+            value={updateSummary}
+            onChange={(event) => setUpdateSummary(event.target.value)}
+            placeholder="例：申請手順の変更に伴い、提出期限の説明を修正しました。"
+            aria-describedby="update-summary-help"
+          />
+
+          <small id="update-summary-help" className="field-help">
+            変更した箇所や理由を入力してください。
+            更新履歴とお知らせに表示されます。
+          </small>
+
+          <small
+            className={`character-count ${
+              updateSummary.length >= 200
+                ? "count-limit"
+                : updateSummary.length >= 180
+                  ? "count-warning"
+                  : ""
+            }`}
+          >
+            {updateSummary.length} / 200文字
+            {updateSummary.length >= 200 && (
+              <span>（入力上限に達しました）</span>
+            )}
+          </small>
+        </div>
+
+        {/* 本文プレビュー */}
         <section className="markdown-preview" aria-label="本文プレビュー">
           <h2>プレビュー</h2>
+
           {content.trim() ? (
             <ReactMarkdown>{content}</ReactMarkdown>
           ) : (
@@ -193,19 +282,13 @@ export default function ArticleEditPage() {
           )}
         </section>
 
+        {/* 操作ボタン */}
         <div className="form-actions">
-          <Link
-            to={`/articles/${article.id}`}
-            className="secondary-button"
-          >
+          <Link to={`/articles/${article.id}`} className="secondary-button">
             キャンセル
           </Link>
 
-          <button
-            type="submit"
-            className="primary-button"
-            disabled={isSaving}
-          >
+          <button type="submit" className="primary-button" disabled={isSaving}>
             {isSaving ? "更新中…" : "更新する"}
           </button>
         </div>

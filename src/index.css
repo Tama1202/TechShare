@@ -501,3 +501,475 @@ button:disabled {
     width: 100%;
   }
 }
+/* ========================================
+   TechShare v1.1.0
+   更新履歴・新着・お知らせ機能
+======================================== */
+
+/* 記事一覧の切り替えタブ */
+.article-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 16px;
+}
+
+.article-tab {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.article-tab:hover {
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
+  color: var(--color-brand-dark);
+}
+
+.article-tab.active {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #ffffff;
+}
+
+.article-tab:focus-visible,
+.update-history summary:focus-visible,
+.notice-link:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 4px;
+}
+
+/* 検索・表示件数 */
+.result-count {
+  margin: 16px 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* 新着・更新バッジ */
+.article-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.badge-new {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.badge-updated {
+  background: #fff3df;
+  color: #9a4b06;
+  border: 1px solid #fed7aa;
+}
+
+/* 記事カードの更新情報 */
+.article-card-update {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--color-brand);
+  border-radius: 8px;
+  background: #f0f9f8;
+  overflow-wrap: anywhere;
+}
+
+.article-card-update-label {
+  margin: 0 0 6px;
+  color: var(--color-brand-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.article-card-update-summary {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.article-card-updated-by {
+  margin: 8px 0 0;
+  color: #526875;
+  font-size: 0.8rem;
+}
+
+.article-card-updated-at {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-brand-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* 記事詳細画面の最終更新情報 */
+.article-update-info {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border: 1px solid #c7e6e3;
+  border-left: 4px solid var(--color-brand);
+  border-radius: 12px;
+  background: #f0f9f8;
+  overflow-wrap: anywhere;
+}
+
+.article-update-info p {
+  margin: 6px 0;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.article-update-info strong {
+  color: var(--color-brand-dark);
+}
+
+/* 更新履歴 */
+.update-history-section {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-border);
+}
+
+.update-history {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.update-history summary {
+  padding: 18px 22px;
+  background: #f0f9f8;
+  color: var(--color-brand-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.update-history summary:hover {
+  background: var(--color-brand-soft);
+}
+
+.update-history summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.update-history-list {
+  margin: 0;
+  padding: 8px 24px;
+  list-style: none;
+}
+
+.update-history-item {
+  position: relative;
+  padding: 20px 0 20px 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.update-history-item:last-child {
+  border-bottom: none;
+}
+
+.update-history-item::before {
+  position: absolute;
+  top: 27px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  content: "";
+}
+
+.update-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: #526875;
+  font-size: 0.85rem;
+}
+
+.update-history-meta time {
+  color: var(--color-brand-dark);
+  font-weight: 700;
+}
+
+.update-history-summary {
+  margin: 10px 0 0;
+  color: var(--color-ink);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 記事編集画面 */
+.edit-article-info {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #f4f9fa;
+  color: #526875;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.edit-article-info p {
+  margin: 4px 0;
+}
+
+.form-field #update-summary {
+  min-height: 110px;
+}
+
+.field-help {
+  display: block;
+  margin-top: 8px;
+  color: #526875;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.character-count {
+  display: block;
+  margin-top: 6px;
+  color: #526875;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+/* 更新のお知らせ */
+.notice-list {
+  display: grid;
+  gap: 20px;
+}
+
+.notice-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-brand);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+}
+
+.notice-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.notice-label {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.notice-header time {
+  color: #526875;
+  font-size: 0.85rem;
+}
+
+.notice-card h2 {
+  margin: 0 0 12px;
+  color: var(--color-ink);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.notice-author {
+  margin: 0 0 16px;
+  color: #526875;
+  font-size: 0.9rem;
+}
+
+.notice-content {
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: #f4f9fa;
+}
+
+.notice-content strong {
+  color: var(--color-brand-dark);
+  font-size: 0.9rem;
+}
+
+.notice-content p {
+  margin: 8px 0 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.notice-link {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--color-brand-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.notice-link:hover {
+  text-decoration: underline;
+}
+
+/* 長い文字列によるレイアウト崩れを防止 */
+.article-card,
+.article-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 640px) {
+  .article-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .article-tab {
+    padding: 10px 6px;
+    font-size: 0.85rem;
+  }
+
+  .article-card-update {
+    padding: 12px;
+  }
+
+  .article-card-updated-at {
+    text-align: left;
+  }
+
+  .article-update-info {
+    padding: 14px;
+  }
+
+  .article-update-info p {
+    font-size: 0.9rem;
+  }
+
+  .update-history-list {
+    padding: 6px 16px;
+  }
+
+  .update-history-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .notice-card {
+    padding: 18px;
+  }
+
+  .notice-card h2 {
+    font-size: 1.05rem;
+  }
+
+  .notice-content {
+    padding: 14px;
+  }
+
+  .edit-article-info {
+    padding: 14px;
+  }
+}
+
+/* ========================================
+   記事カードの余白・高さの改善
+======================================== */
+
+.article-grid {
+  align-items: start;
+}
+
+.article-card {
+  min-height: auto;
+  padding: 22px;
+}
+
+.article-card .article-excerpt {
+  margin-bottom: 18px;
+  line-height: 1.8;
+}
+
+.article-card .article-meta {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.article-card-update {
+  margin-bottom: 8px;
+}
+
+.article-card-updated-at {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: none;
+}
+
+@media (max-width: 640px) {
+  .article-card {
+    padding: 18px;
+  }
+
+  .article-card .article-meta {
+    margin-top: 12px;
+  }
+}
+
+/* 文字数カウントの視認性向上 */
+
+.character-count {
+  transition: color 0.2s;
+}
+
+/* 180～199文字 */
+.character-count.count-warning {
+  color: #b45309;
+  font-weight: 700;
+}
+
+/* 200文字到達時 */
+.character-count.count-limit {
+  color: #b42332;
+  font-weight: 700;
+}
